@@ -1,0 +1,167 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("/assets/fonts/PlusJakartaSans.woff2") format("woff2");
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Background: warm off-white */
+    --background: 0.975 0.008 80;
+    --foreground: 0.15 0.015 60;
+
+    --card: 0.99 0.004 80;
+    --card-foreground: 0.15 0.015 60;
+
+    --popover: 0.99 0.004 80;
+    --popover-foreground: 0.15 0.015 60;
+
+    /* Safety orange primary */
+    --primary: 0.63 0.185 47;
+    --primary-foreground: 0.99 0.004 80;
+
+    --secondary: 0.93 0.015 80;
+    --secondary-foreground: 0.22 0.015 60;
+
+    --muted: 0.92 0.01 80;
+    --muted-foreground: 0.52 0.02 60;
+
+    --accent: 0.93 0.02 80;
+    --accent-foreground: 0.22 0.015 60;
+
+    /* Critical red */
+    --destructive: 0.55 0.22 27;
+    --destructive-foreground: 0.99 0.005 80;
+
+    --border: 0.88 0.012 80;
+    --input: 0.88 0.012 80;
+    --ring: 0.63 0.185 47;
+
+    --radius: 0.75rem;
+
+    /* Chart colors */
+    --chart-1: 0.63 0.185 47;
+    --chart-2: 0.55 0.22 27;
+    --chart-3: 0.78 0.16 95;
+    --chart-4: 0.5 0.15 240;
+    --chart-5: 0.45 0.12 160;
+
+    /* Sidebar */
+    --sidebar: 0.18 0.015 255;
+    --sidebar-foreground: 0.92 0.01 80;
+    --sidebar-primary: 0.63 0.185 47;
+    --sidebar-primary-foreground: 0.99 0.004 80;
+    --sidebar-accent: 0.25 0.02 255;
+    --sidebar-accent-foreground: 0.92 0.01 80;
+    --sidebar-border: 0.28 0.02 255;
+    --sidebar-ring: 0.63 0.185 47;
+
+    /* Severity tokens */
+    --severity-critical: 0.55 0.22 27;
+    --severity-critical-bg: 0.96 0.04 27;
+    --severity-major: 0.65 0.18 47;
+    --severity-major-bg: 0.97 0.04 80;
+    --severity-minor: 0.72 0.16 115;
+    --severity-minor-bg: 0.96 0.05 115;
+
+    /* Status tokens */
+    --status-pending: 0.6 0.12 240;
+    --status-inprogress: 0.65 0.18 47;
+    --status-resolved: 0.52 0.13 155;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .severity-critical {
+    color: oklch(var(--severity-critical));
+    background-color: oklch(var(--severity-critical-bg));
+  }
+  .severity-major {
+    color: oklch(var(--severity-major));
+    background-color: oklch(var(--severity-major-bg));
+  }
+  .severity-minor {
+    color: oklch(var(--severity-minor));
+    background-color: oklch(var(--severity-minor-bg));
+  }
+
+  .font-display {
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  .step-active {
+    @apply bg-primary text-primary-foreground;
+  }
+  .step-completed {
+    @apply bg-primary/20 text-primary;
+  }
+  .step-inactive {
+    @apply bg-muted text-muted-foreground;
+  }
+}
+
+/* Noise texture overlay for depth */
+.noise-overlay {
+  position: relative;
+}
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    oklch(0.92 0.01 80) 25%,
+    oklch(0.96 0.01 80) 50%,
+    oklch(0.92 0.01 80) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
